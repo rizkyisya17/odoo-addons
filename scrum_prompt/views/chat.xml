@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="chat" name="Scrum Prompt — Analyst Workspace">
+        &lt;!DOCTYPE html&gt;
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="color-scheme" content="light"/>
+                <title>Scrum Prompt · Analyst Workspace</title>
+                <link rel="icon" href="/scrum_prompt/static/src/favicon.svg" type="image/svg+xml"/>
+                <link rel="stylesheet" href="/scrum_prompt/static/src/chat.css?v=20.0.1.3.2"/>
+                <script src="/scrum_prompt/static/src/chat.js?v=20.0.1.3.2" defer="defer"/>
+            </head>
+            <body>
+                <div class="workspace">
+                    <aside class="sidebar" aria-label="Workspace information">
+                        <a class="brand" href="/scrum_prompt"><span class="brand-mark" aria-hidden="true">s<span>/</span></span><span>scrum<span class="brand-light">prompt</span><small>ANALYST WORKSPACE</small></span></a>
+                        <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> New chat <kbd>↗</kbd></button>
+                        <div class="sidebar-label">WORKSPACE</div>
+                        <div class="workspace-current"><span class="chat-glyph" aria-hidden="true"></span> Chat prompt <span class="live-dot" aria-hidden="true"></span></div>
+                        <div class="sidebar-bottom">
+                            <div class="created-counter"><span>Tasks created in this chat</span><strong id="task-count">0</strong></div>
+                            <div class="profile"><span class="avatar" t-out="request.env.user.name[:1].upper()"/><div><strong t-out="request.env.user.name"/><span t-out="request.env.company.name"/></div></div>
+                        </div>
+                    </aside>
+                    <main class="main-panel">
+                        <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong>Chat prompt</strong></div><div class="topbar-actions"><button id="new-chat-mobile" type="button" class="mobile-reset" aria-label="New chat">＋ New chat</button><div class="project-badge"><span class="live-dot" aria-hidden="true"></span> Odoo Project</div></div></header>
+                        <div id="conversation" class="conversation">
+                            <section id="welcome" class="welcome">
+                                <h1>Scrump Prompt<br/><span>use /scrum or /analyst</span></h1>
+                                <div class="suggestions" aria-label="Example business requests">
+                                    <button class="suggestion" type="button" data-prompt="/scrum Require manager approval for discounts above 20% on Sales Orders. Project Odoo. "><span class="suggestion-category"><span class="sample-icon" aria-hidden="true">↗</span> SALES</span><strong>Discount approval</strong><span>Request approval for discounts above the limit.</span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+                                    <button class="suggestion" type="button" data-prompt="/analyst Where does the employee salary field value come from? Explain the field label, model, menu, conditions, and business flow."><span class="suggestion-category"><span class="sample-icon" aria-hidden="true">▦</span> ANALYST · HR</span><strong>Salary field origin</strong><span>Understand the value, menu, and subsequent steps.</span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+                                    <button class="suggestion" type="button" data-prompt="/analyst Explain the Purchase Order approval flow, from entry to confirmation, including approvers and required conditions."><span class="suggestion-category"><span class="sample-icon" aria-hidden="true">≋</span> ANALYST · PURCHASE</span><strong>PO approval flow</strong><span>Follow purchase approval steps and conditions.</span><span class="suggestion-arrow" aria-hidden="true">↗</span></button>
+                                </div>
+                            </section>
+                            <section id="messages" class="messages" aria-live="polite" aria-label="Conversation" hidden="hidden"></section>
+                        </div>
+                        <div class="composer-area">
+                            <form id="chat-form" class="composer">
+                                <input id="csrf-token" type="hidden" t-att-value="request.csrf_token()"/>
+                                <div class="composer-heading"><label for="prompt">Ask a question or describe a requirement</label><div class="mode-switch" role="group" aria-label="Prompt mode"><button type="button" data-mode="scrum" aria-pressed="true">Task /scrum</button><button type="button" data-mode="analyst" aria-pressed="false">Analysis /analyst</button></div></div>
+                                <textarea id="prompt" name="prompt" rows="3" maxlength="12000" placeholder="/scrum Describe the requirement, business flow, and assignee..." required="required" aria-describedby="status"></textarea>
+                                <div class="composer-footer"><span id="status" role="status"></span><div class="send-controls"><span class="keyboard-hint">Ctrl + Enter</span><button id="send" type="submit"><span>Enter</span><span class="send-icon" aria-hidden="true">↑</span></button></div></div>
+                            </form>
+                            <p id="mode-note" class="composer-note">Default project: Odoo · Assignee required</p>
+                        </div>
+                    </main>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

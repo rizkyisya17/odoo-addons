@@ -1,0 +1,5 @@
+[options]
+; Merge addons_path into your EXISTING odoo.conf; keep existing DB credentials.
+; Parent folder of scrum_prompt must be on addons_path, not scrum_prompt itself.
+addons_path = D:\HIT\Odoo 20\odoo\odoo\addons,D:\HIT\Odoo 20\odoo\addons,D:\HIT\Odoo 20\odoo\odoo\custom_addons
+http_port = 8021

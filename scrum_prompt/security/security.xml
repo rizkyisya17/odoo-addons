@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 20 uses ir.access (not ir.model.access / ir.rule). -->
+    <record id="access_scrum_session_owner" model="ir.access">
+        <field name="name">Scrum conversations: read own company conversations</field>
+        <field name="model_id" ref="model_scrum_prompt_session"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
